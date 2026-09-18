@@ -273,7 +273,7 @@ ul { list-style: none; }
     radial-gradient(1100px 500px at 85% -10%, rgba(0, 210, 255, 0.16), transparent 60%),
     linear-gradient(150deg, #0B0F19 0%, #111827 55%, #04264d 130%);
   color: #fff;
-  padding: 90px 0 100px;
+  padding: 90px 0 56px;
   position: relative;
   overflow: hidden;
 }
@@ -309,7 +309,7 @@ ul { list-style: none; }
   margin-bottom: 34px;
 }
 
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 46px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 
 .btn {
   display: inline-flex;
@@ -394,6 +394,7 @@ ul { list-style: none; }
 
 /* ---------- Sections ---------- */
 section { padding: 72px 0; }
+.hero + section { padding-top: 40px; }
 section.alt { background: #fff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 
 h2.section-title {
