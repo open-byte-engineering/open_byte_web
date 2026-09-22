@@ -657,13 +657,20 @@ table.matrix-table td strong { color: var(--bg-dark); }
   background: var(--card-bg);
   border-radius: 10px;
   border: 1px solid var(--border-color);
+  border-left: 3px solid transparent;
   padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: transform .15s ease, box-shadow .15s ease, border-left-color .15s ease;
 }
-.pcard:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -6px rgba(0,0,0,0.1); }
+.pcard:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -6px rgba(0,0,0,0.1); border-left-color: var(--pcard-accent, var(--primary)); }
+
+.pcard:has(.tag-converting) { --pcard-accent: #1D4ED8; }
+.pcard:has(.tag-stone)      { --pcard-accent: #D97706; }
+.pcard:has(.tag-elec)       { --pcard-accent: #059669; }
+.pcard:has(.tag-intra)      { --pcard-accent: #7C3AED; }
+.pcard:has(.tag-siemens)    { --pcard-accent: #0369A1; }
 
 .pcard-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
 .pcard-title { font-size: 16px; font-weight: 700; color: var(--bg-dark); }
@@ -677,7 +684,9 @@ table.matrix-table td strong { color: var(--bg-dark); }
   letter-spacing: 0.04em;
   white-space: nowrap;
   font-family: var(--mono);
+  transition: transform .15s ease;
 }
+.pcard:hover .tag { transform: scale(1.05); }
 .tag-converting { background: #EFF6FF; color: #1D4ED8; }
 .tag-siemens { background: #E0F2FE; color: #0369A1; }
 .tag-stone { background: #FEF3C7; color: #D97706; }
@@ -738,10 +747,22 @@ table.matrix-table td strong { color: var(--bg-dark); }
   color: #6B7280;
 }
 
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .pcard, .filter-btn { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* ================= NEW COMPONENTS — Site Restructure ================= */
