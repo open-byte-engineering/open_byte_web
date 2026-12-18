@@ -4,148 +4,126 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open Byte Engineering | Ingegneria del Software Industriale</title>
-<meta name="description" content="Partner strategico per costruttori di macchine (OEM) e system integrator: sviluppo PLC/Motion Control, convergenza IT/OT, standardizzazione e cybersecurity industriale (Cyber Resilience Act).">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Partner strategico per costruttori di macchine (OEM) e system integrator: sviluppo PLC/Motion Control, convergenza IT/OT, standardizzazione e cybersecurity industriale (Cyber Resilience Act, IEC 62443).">
+<link rel="canonical" href="https://www.open-byte.it/">
+<link rel="alternate" hreflang="it" href="https://www.open-byte.it/">
+<link rel="alternate" hreflang="en" href="https://www.open-byte.it/en/">
+<link rel="stylesheet" href="site.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a href="#main" class="skip-link">Vai al contenuto</a>
-
-<header class="site-header">
-  <nav class="nav wrap">
-    <a href="index.html" class="brand">
-      <img src="logo.png" alt="Open Byte Engineering" class="brand-logo-white">
-    </a>
-    <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
-    <div class="nav-links">
-      <a href="chi-siamo.html">Chi Siamo</a>
-      <a href="servizi.html">Servizi</a>
-      <a href="tech-stack.html">Tech Stack</a>
-      <a href="metodologia.html">Metodologia</a>
-      <a href="portfolio.html">Progetti</a>
-      <a href="contatti.html" class="nav-cta">Richiedi Audit</a>
-    </div>
-  </nav>
-</header>
+<a href="#main" class="skip">Vai al contenuto</a>
+<header class="hdr dark" id="hdr"><div class="wrap">
+  <a href="#top" class="logo" aria-label="Open Byte Engineering"><img src="logo.png" alt="Open Byte Engineering"></a>
+  <div class="hdr-r">
+    <a class="lang" href="en/index.html" hreflang="en">EN</a>
+    <a class="pill cta" href="#contatti">Contatti</a>
+    <button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu <span class="burger"><i></i><i></i></span></button>
+  </div>
+</div></header>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#chi-siamo" style="--c:#0066CC"><span>01</span>Chi siamo</a><a href="#servizi" style="--c:#059669"><span>02</span>Servizi</a><a href="#tech-stack" style="--c:#009999"><span>03</span>Tech stack</a><a href="#metodologia" style="--c:#00D2FF"><span>04</span>Metodologia</a><a href="#progetti" style="--c:#1D4ED8"><span>05</span>Progetti</a><a href="#contatti" style="--c:#00D2FF"><span>06</span>Contatti</a></nav>
+<nav class="dots dark" id="dots" aria-hidden="true"><a href="#chi-siamo" aria-label="Chi siamo"></a><a href="#servizi" aria-label="Servizi"></a><a href="#tech-stack" aria-label="Tech stack"></a><a href="#metodologia" aria-label="Metodologia"></a><a href="#progetti" aria-label="Progetti"></a><a href="#contatti" aria-label="Contatti"></a></nav>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <h1>Ingegneria del Software Industriale</h1>
-        <p class="lead">Partner strategico per costruttori di macchine (OEM) e system integrator: sviluppo PLC/Motion Control, convergenza IT/OT e cybersecurity industriale, dal codice di macchina al cloud.</p>
-        <div class="hero-actions">
-          <a href="contatti.html" class="btn btn-primary">Richiedi un audit gratuito</a>
-          <a href="servizi.html" class="btn btn-ghost">Scopri i servizi</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="split-cards">
-        <div class="split-card reveal">
-          <div class="split-icon">
-            <svg width="40" height="45" viewBox="0 0 40 50" fill="currentColor">
-              <path d="M29.15,2H10.85A8.86,8.86,0,0,0,2,10.85v18.3A8.86,8.86,0,0,0,10.85,38h18.3A8.86,8.86,0,0,0,38,29.15V10.85A8.86,8.86,0,0,0,29.15,2ZM36,29.15A6.85,6.85,0,0,1,29.15,36H10.85A6.85,6.85,0,0,1,4,29.15V10.85A6.85,6.85,0,0,1,10.85,4h18.3A6.85,6.85,0,0,1,36,10.85Z"/>
-              <path d="M18.24,19.86a1.48,1.48,0,0,0-.56-1l-6-5a1.5,1.5,0,0,0-1.92,2.3L14.41,20,9.79,23.85a1.5,1.5,0,0,0,1.92,2.3l6-5A1.54,1.54,0,0,0,18.24,19.86Z"/>
-              <path d="M29.25,23.5h-9a1.5,1.5,0,0,0,0,3h9a1.5,1.5,0,0,0,0-3Z"/>
-            </svg>
-          </div>
-          <h3>Sviluppo Software & Commissioning</h3>
-          <p class="split-desc">Presa in carico diretta di pacchetti PLC/HMI/Motion Control, convergenza IT/OT e collaudo con il metodo Zero-Risk Commissioning.</p>
-          <div class="split-metric">-70% tempo on-site</div>
-          <ul class="tech-list">
-            <li>Sviluppo diretto PLC, HMI, SCADA, Motion Control.</li>
-            <li>Simulazione preventiva in-house prima del montaggio.</li>
-            <li>Gestione picchi di lavoro e progetti chiavi in mano.</li>
-          </ul>
-          <a href="servizi.html" class="btn btn-primary">Scopri i livelli di sviluppo</a>
-        </div>
-
-        <div class="split-card reveal">
-          <div class="split-icon">
-            <svg width="40" height="44" viewBox="0 0 100 100" fill="currentColor">
-              <path d="m81.34 86.809h-21.809c-6.9102 0-8.9297-5.7812-9.4805-8.2383-1.7578-0.28125-3.0469-1.793-3.0508-3.5703v-4c0.003906-1.9961 1.625-3.6094 3.6211-3.6094 0.95703-0.003906 1.8789-0.38281 2.5586-1.0625l4-4c2.6328-2.6406 6.2109-4.125 9.9414-4.1172h6.6797c3.75-0.023438 7.3516 1.4609 10 4.1172l4 4c0.68359 0.67969 1.6055 1.0625 2.5703 1.0625 1.9609 0.042969 3.5312 1.6445 3.5273 3.6094v4c-0.003907 1.7891-1.3125 3.3047-3.0781 3.5703-0.53906 2.4297-2.5703 8.2383-9.4805 8.2383zm-14.27-25.629c-2.9336-0.007813-5.75 1.1602-7.8203 3.2422l-4 4c-1.2383 1.2422-2.9219 1.9414-4.6797 1.9375-0.33203 0.023437-0.58594 0.30859-0.57031 0.64062v4c0 0.16406 0.066406 0.32031 0.18359 0.43359 0.11328 0.11719 0.27344 0.17969 0.4375 0.17578 1.1367-0.003906 2.1094 0.8125 2.3086 1.9297 0.42187 2.3398 1.8398 6.2695 6.6289 6.2695h21.781c4.7891 0 6.2109-3.9297 6.6289-6.2695 0.19922-1.1211 1.1797-1.9375 2.3203-1.9297 0.16406 0 0.31641-0.0625 0.43359-0.17969 0.11328-0.11328 0.17578-0.26953 0.17578-0.42969v-4c0-0.33594-0.27344-0.60938-0.60938-0.60938-1.7656-0.007813-3.457-0.72656-4.6875-1.9922l-4-4c-2.0703-2.0781-4.8867-3.2461-7.8203-3.2383z"/>
-              <path d="m80.52 80.551h-2.5195c-0.82812 0-1.5-0.67188-1.5-1.5s0.67188-1.5 1.5-1.5h2.1484l1.1602-0.55078c1.1445-0.5625 1.8711-1.7266 1.8711-3-0.003907-0.89062-0.36328-1.7383-1-2.3594l-2.5-2.4883v-0.003906c-1.8516-1.8633-4.3711-2.9102-7-2.9102h-4.5078c-2.6289 0-5.1484 1.0469-7 2.9102l-2.5 2.4883v0.003906c-0.63672 0.62109-1 1.4688-1 2.3594 0 1.2734 0.72656 2.4375 1.8672 3l1.1406 0.55859h2.1484c0.83203 0 1.5 0.67188 1.5 1.5s-0.66797 1.5-1.5 1.5h-2.4688c-0.22656 0.003906-0.45312-0.046875-0.66016-0.14844l-1.4609-0.71094c-1.8359-0.90234-3.125-2.6328-3.4609-4.6523-0.33984-2.0195 0.32031-4.0781 1.7617-5.5273l2.4609-2.5195c2.4141-2.4336 5.7031-3.7969 9.1289-3.7891h4.5703c3.4297-0.007813 6.7148 1.3555 9.1289 3.7891l2.5 2.4883c1.1992 1.1953 1.8672 2.8203 1.8516 4.5117-0.007813 2.418-1.3828 4.625-3.5508 5.6992l-1.4609 0.71094h0.003906c-0.20312 0.09375-0.42578 0.14453-0.65234 0.14062z"/>
-              <path d="m65.469 72.91c0 1.3594-2.0391 1.3594-2.0391 0s2.0391-1.3594 2.0391 0z"/>
-              <path d="m64.449 75.43c-1.0156-0.011719-1.9258-0.63281-2.3047-1.5742-0.38281-0.94531-0.16016-2.0234 0.5625-2.7383 0.72656-0.71484 1.8047-0.92578 2.7422-0.53125 0.94141 0.39062 1.5508 1.3086 1.5508 2.3242 0 0.67188-0.26953 1.3203-0.75 1.793-0.47656 0.47266-1.125 0.73438-1.8008 0.72656zm0-3c-0.26172 0.003906-0.47266 0.21875-0.48047 0.48047 0 0.26562 0.21484 0.48047 0.48047 0.48047 0.12891 0.003906 0.25391-0.046875 0.34375-0.13672 0.089843-0.09375 0.14062-0.21484 0.13672-0.34375 0-0.12891-0.050782-0.25-0.14063-0.33984-0.089843-0.089843-0.21094-0.14062-0.33984-0.14062z"/>
-              <path d="m77.441 72.91c0 1.3594-2.043 1.3594-2.043 0s2.043-1.3594 2.043 0z"/>
-              <path d="m76.422 75.43c-1.0195 0-1.9414-0.61328-2.3281-1.5547-0.39062-0.94141-0.17578-2.0273 0.54297-2.7461 0.72266-0.72266 1.8047-0.9375 2.7461-0.54688 0.94141 0.39062 1.5586 1.3086 1.5586 2.3281 0 1.3906-1.1289 2.5195-2.5195 2.5195zm0-3c-0.26562 0.003906-0.47656 0.21875-0.48047 0.48047 0 0.27734 0.22266 0.5 0.5 0.5 0.27344 0 0.5-0.22266 0.5-0.5-0.003906-0.13281-0.0625-0.26172-0.16016-0.35156s-0.22656-0.13672-0.35938-0.12891z"/>
-              <path d="m83 52.379c-1.9727 0-3.7539-1.1875-4.5078-3.0117-0.75781-1.8242-0.33984-3.9219 1.0586-5.3164 1.3945-1.3984 3.4922-1.8164 5.3164-1.0586 1.8242 0.75391 3.0117 2.5352 3.0117 4.5078-0.003906 2.6914-2.1875 4.875-4.8789 4.8789zm0-6.7617v0.003906c-0.76172 0-1.4453 0.45703-1.7383 1.1602-0.28906 0.70312-0.12891 1.5117 0.41016 2.0469 0.53516 0.53906 1.3438 0.69922 2.0469 0.41016 0.70312-0.29297 1.1602-0.97656 1.1602-1.7383 0-0.5-0.19531-0.97656-0.55078-1.3281-0.35156-0.35547-0.82812-0.55078-1.3281-0.55078z"/>
-              <path d="m44.859 66.219c-0.17188 0-0.33984-0.03125-0.5-0.089844l-2.0703-0.73047c-2.4492-0.87109-5.0273-1.3164-7.6289-1.3203h-17.879c-0.82812 0-1.5-0.66797-1.5-1.5v-47.887c0-0.82812 0.67188-1.5 1.5-1.5h21.938c2.3359-0.003906 4.6211 0.67188 6.582 1.9375l5.5195 3.5703c0.4375 0.28516 0.69531 0.77734 0.67969 1.3008v40c0 0.82812-0.67188 1.5-1.5 1.5s-1.5-0.67188-1.5-1.5v-39.23l-4.8281-3.1211c-1.4922-0.96094-3.2305-1.4648-5-1.457h-20.391v44.887h16.379c2.9414 0 5.8594 0.50391 8.6289 1.4922l2.0703 0.73047c0.69922 0.23828 1.1211 0.94531 0.99609 1.6719-0.125 0.72656-0.75781 1.2539-1.4961 1.2461z"/>
-              <path d="m38.59 70.23h-31.09c-0.82812 0-1.5-0.67188-1.5-1.5v-46.73c0-0.82812 0.67188-1.5 1.5-1.5h9.2812c0.82812 0 1.5 0.67188 1.5 1.5s-0.67188 1.5-1.5 1.5h-7.7812v43.73h29.59c0.82812 0 1.5 0.67188 1.5 1.5s-0.67188 1.5-1.5 1.5z"/>
-              <path d="m50 61.422c-0.82812 0-1.5-0.67188-1.5-1.5v-39.922c0-0.51172 0.26172-0.98438 0.69141-1.2617l5.5195-3.5703v0.003906c1.9609-1.2695 4.2461-1.9414 6.5781-1.9414h21.93c0.82812 0 1.5 0.67188 1.5 1.5v22.27c0 0.82812-0.67188 1.5-1.5 1.5s-1.5-0.67188-1.5-1.5v-20.809h-20.43c-1.7539 0-3.4727 0.50781-4.9492 1.457l-4.8398 3.1328v39.141c0 0.82812-0.67188 1.5-1.5 1.5z"/>
-              <path d="m92.5 61.422c-0.82812 0-1.5-0.67188-1.5-1.5v-36.461h-7.7812c-0.82812 0-1.5-0.67188-1.5-1.5 0-0.82813 0.67188-1.5 1.5-1.5h9.2812c0.40625 0 0.79297 0.16406 1.0742 0.45312 0.28516 0.28906 0.4375 0.67969 0.42578 1.0859v38c-0.042969 0.79688-0.70312 1.4219-1.5 1.4219z"/>
-              <path d="m70.441 61.18c-0.41797 0.003906-0.82031-0.17188-1.1016-0.48047-0.27344-0.28906-0.41797-0.67578-0.40234-1.0742s0.1875-0.77734 0.48438-1.0469l10.348-9.5781c0.27734-0.33203 0.6875-0.52734 1.1211-0.53516 0.42969-0.007813 0.84766 0.17188 1.1367 0.49219 0.29297 0.32031 0.42969 0.75 0.37891 1.1797-0.046875 0.42969-0.28125 0.81641-0.63672 1.0625l-10.309 9.582c-0.28125 0.25391-0.64453 0.39453-1.0195 0.39844z"/>
-            </svg>
-          </div>
-          <h3>Mentoring, Standardizzazione & R&D</h3>
-          <p class="split-desc">Audit del codice esistente, standardizzazione (ISA-88, PackML), versionamento Git, formazione del team e compliance Cybersecurity (CRA, IEC 62443).</p>
-          <ul class="tech-list">
-            <li>Librerie modulari riutilizzabili e standard aziendali.</li>
-            <li>Introduzione DevTools (Git/GitLab) e mentoring del team.</li>
-            <li>Adeguamento Cyber Resilience Act e IEC 62443.</li>
-          </ul>
-          <a href="servizi.html" class="btn btn-primary">Scopri consulenza & compliance</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="trust-bar">
-    <div class="wrap">
-      <div class="trust-bar-inner reveal">
-        <div class="trust-bar-tags">
-          <span>Siemens TIA Portal</span>
-          <span>CODESYS</span>
-          <span>OPC-UA</span>
-          <span>Docker</span>
-          <span>IEC 62443</span>
-        </div>
-        <a href="contatti.html" class="btn btn-ghost">Richiedi un audit gratuito</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
+<section id="top" class="hero" data-acc="#00D2FF" data-theme="dark">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <div class="footer-brand"><span class="brand-mark">OB</span>Open Byte Engineering</div>
-        <p>Ingegneria del software industriale per costruttori di macchine e system integrator: PLC, Motion Control, IT/OT, cybersecurity.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Sito</h5>
-        <ul>
-          <li><a href="servizi.html">Servizi</a></li>
-          <li><a href="tech-stack.html">Tech Stack</a></li>
-          <li><a href="metodologia.html">Metodologia</a></li>
-          <li><a href="portfolio.html">Progetti</a></li>
-          <li><a href="chi-siamo.html">Chi Siamo</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Contatti</h5>
-        <ul>
-          <li>www.open-byte.it</li>
-          <li>info@open-byte.it</li>
-          <li>LinkedIn: Open Byte Engineering</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© Open Byte Engineering — All Rights Reserved</span>
-      <span><a href="privacy.html" style="color:#6B7280;">Privacy Policy</a></span>
-    </div>
+    <div class="co">Open Byte Engineering</div>
+    <h1>Ingegneria del <em>Software Industriale</em></h1>
+    <p>Partner strategico per costruttori di macchine (OEM) e system integrator: sviluppo PLC/Motion Control, convergenza IT/OT e cybersecurity industriale, dal codice di macchina al cloud.</p>
+    <div class="pipe" role="img" aria-label="Dal campo al cloud"><div class="pn campo"><i></i><b>Automazione</b><span>PLC · Motion · Profinet · TIA Portal · CODESYS</span></div><div class="pn edge"><i></i><b>Edge</b><span>Docker · Edge AI · OPC-UA · Web HMI</span></div><div class="pn cloud"><i></i><b>Cloud</b><span>IIoT · CRA · IEC 62443</span></div></div>
   </div>
-</footer>
+  <div class="scroll">Scorri</div>
+</section>
 
-<script src="script.js"></script>
+<section id="numeri" class="nums" data-acc="#00D2FF" data-theme="light"><div class="wrap"><div class="num rv" style="--i:0"><b><span data-count="15">0</span><i>+</i></b><span>anni di esperienza sul campo</span></div><div class="num rv" style="--i:1"><b><span data-count="70">0</span><i>%</i></b><span>riduzione dei tempi on-site</span></div><div class="num rv" style="--i:2"><b><span data-count="projects">0</span><i></i></b><span>progetti realizzati</span></div><div class="num rv" style="--i:3"><b><span data-count="countries">0</span><i></i></b><span>paesi di destinazione</span></div></div></section>
+
+<section id="chi-siamo" data-acc="#0066CC" data-theme="light"><div class="wrap">
+  <div class="head rv"><div class="eyebrow">Chi siamo & Vision</div><h2 class="wide">Efficienza, flessibilità, controllo: il software industriale pronto a evolvere.</h2><p class="sub">Oltre 15 anni di esperienza vissuti sul campo al servizio dei costruttori di macchine e integratori di sistemi, per trasformare il codice di macchina da costo/rischio a risorsa strategica.</p></div>
+  <div class="two"><div><p class="rv">Fondata da tre ingegneri con un background consolidato tra multinazionali della tecnologia (Siemens, Gefran) e primari gruppi OEM internazionali, Open Byte Engineering nasce per risolvere i problemi storici dell'automazione industriale:</p><ul class="problems"><li class="rv" style="--i:0">Codice disorganizzato, frammentato e privo di documentazione.</li><li class="rv" style="--i:1">Ritardi imprevisti e forte stress nei collaudi di cantiere.</li><li class="rv" style="--i:2">Dipendenza esclusiva dai singoli "eroi del codice" aziendali.</li><li class="rv" style="--i:3">Complessità nell'adeguamento alle normative in evoluzione.</li></ul><p class="note rv">Collaborazione stretta e continuativa con il reparto tecnico di Siemens Italia: restiamo allineati allo stato dell'arte dei prodotti e applichiamo sul campo le best practice del principale leader dell'automazione.</p></div><div class="values"><div class="val rv" style="--i:0"><div><b>Software Engineering rigoroso</b><span>Paradigmi informatici moderni (modularità, versionamento Git, Security by Design) applicati al mondo OT.</span></div></div><div class="val rv" style="--i:1"><div><b>Efficienza del team di sviluppo</b><span>Standard e librerie che riducono lo stress da cantiere e azzerano il caos operativo.</span></div></div><div class="val rv" style="--i:2"><div><b>Zero vendor lock-in</b><span>Codice pulito, documentato e simulabile, con totale indipendenza per il cliente.</span></div></div><div class="val rv" style="--i:3"><div><b>Evoluzione continua</b><span>Aggiornamento permanente e nativo sulle tecnologie emergenti.</span></div></div><div class="val rv" style="--i:4"><div><b>Risultati misurabili</b><span>Simulazione preventiva 100% in-house prima del montaggio: -70% sui tempi on-site e consegne puntuali senza imprevisti.</span></div></div></div></div>
+</div></section>
+
+<section id="servizi" data-acc="#059669" data-theme="light" style="background:#fff"><div class="wrap">
+  <div class="head rv"><div class="eyebrow" style="--ec:#047857">Aree di intervento</div><h2>Ingegneria & Consulenza Software</h2><p class="sub">Tre aree complementari, ritagliate sulle diverse esigenze dell'ufficio tecnico: dallo sviluppo e cantiere, alla standardizzazione, ai progetti R&D chiavi in mano.</p></div>
+  <div class="cards3"><article class="svc ops rv" style="--i:0" data-n="01"><small>Operatività & Cantiere</small><h3>Progettazione SW & Commissioning On-Site</h3><p>Coprire i picchi di lavoro o gestire interamente lo sviluppo e l'avviamento della macchina.</p><ul><li>Sviluppo software multi-vendor per PLC, HMI, SCADA e Motion Control (Siemens, CODESYS, Gefran, Beckhoff).</li><li>Simulazione preventiva in-house (Virtual Commissioning).</li><li>Messa in servizio diretta sul campo, con test di collaudo e ottimizzazione dei cicli macchina.</li></ul></article><article class="svc proc rv" style="--i:1" data-n="02"><small>Processi & Formazione</small><h3>Consulenza, Standardizzazione & Compliance</h3><p>Far crescere la struttura interna del cliente, elevando la qualità del codice e mettendolo in regola con le normative.</p><ul><li>Audit e standardizzazione del codice tramite architetture modulari.</li><li>Introduzione di strumenti di versionamento moderni (Git/GitLab).</li><li>Mentoring continuo del team interno.</li><li>Consulenza per l'applicazione delle norme armonizzate derivate dal Cyber Resilience Act (CRA) e dallo standard IEC 62443.</li></ul></article><article class="svc rd rv" style="--i:2" data-n="03"><small>Innovazione & R&D</small><h3>Progetti R&D chiavi in mano</h3><p>Gestire in modalità "chiavi in mano" l'innovazione tecnologica e la modernizzazione di sistemi obsoleti.</p><ul><li>Porting e migrazione completa da piattaforme legacy a nuove architetture (es. da WinCC Comfort a WinCC Unified).</li><li>Convergenza IT/OT: gateway IIoT, Edge AI, nodi Docker, microservizi in C# e Python.</li><li>Strumenti e metodologie di progettazione "state of the art".</li></ul></article></div>
+</div></section>
+
+<section id="tech-stack" data-acc="#009999" data-theme="light"><div class="wrap">
+  <div class="head rv"><div class="eyebrow" style="--ec:#007A7A">Tech stack & Domain expertise</div><h2>La nostra matrice tecnologica</h2><p class="sub">Uno stack multi-vendor organizzato per layer architetturale: dal campo al cloud, dalla sicurezza di rete alla progettazione elettrica.</p></div>
+  <div class="flow rv"></div><div class="stack"><article class="layer campo rv" style="--i:0"><span class="k">LAYER 01</span><h3>Campo / PLC</h3><h4>Siemens Ecosystem</h4><div class="tags"><span>S7-1500/1200</span><span>TIA Portal V18-V21+</span><span>STEP 7</span><span>Safety Integrated</span><span>SIMATIC AX</span></div><h4>SCADA / HMI</h4><div class="tags"><span>WinCC Unified</span><span>WinCC Comfort/Advanced</span><span>Web HMI</span></div><h4>Motion</h4><div class="tags"><span>Sinamics S120/G120</span><span>Simotion</span><span>S7-1500T (PLCopen)</span></div><h4>Multi-vendor & bus di campo</h4><div class="tags"><span>CODESYS</span><span>Beckhoff TwinCAT</span><span>Gefran</span><span>Profinet (Engineer certificato)</span><span>Profibus</span><span>EtherNet/IP</span><span>IO-Link</span></div></article><article class="layer edge rv" style="--i:1"><span class="k">LAYER 02</span><h3>Edge / IT</h3><h4>Convergenza IT/OT</h4><div class="tags"><span>C#</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>SQL</span><span>C++</span></div><h4>Edge & container</h4><div class="tags"><span>Docker</span><span>Linux a bordo macchina</span><span>Microservizi Edge AI</span></div><h4>IIoT & Web HMI</h4><div class="tags"><span>OPC-UA (Native & Secure)</span><span>Modbus TCP</span><span>REST API</span><span>React / Node.js</span></div></article><article class="layer cloud rv" style="--i:2"><span class="k">LAYER 03</span><h3>Cloud / Cybersecurity</h3><h4>Normative & standard</h4><div class="tags"><span>Cyber Resilience Act (CRA)</span><span>Regolamento Macchine 2023/1230</span><span>ISA-88</span><span>OMAC / PackML</span><span>IEC 61131-3</span></div><p>Security by Design (CRA, IEC 62443): requisiti di sicurezza cibernetica direttamente nel codice PLC/HMI, inclusa la gestione nativa degli accessi e dei profili utente. Flussi dati verso supervisori di fabbrica e rete aziendale gestiti in modo sicuro e protocollato.</p></article><article class="layer cad rv" style="--i:3"><span class="k">LAYER 04</span><h3>CAD / Tools</h3><h4>CAD elettrico</h4><div class="tags"><span>EPLAN Electric P8</span><span>SPAC</span><span>AutoCAD 2D/3D</span><span>EXEL Integra</span></div><h4>DevOps & Virtual Testing</h4><div class="tags"><span>Git / GitLab</span><span>VS Code per automazione</span><span>Simulazione preventiva della logica</span></div></article></div>
+</div></section>
+
+<section id="metodologia" data-acc="#00D2FF" data-theme="light" style="background:#fff"><div class="wrap">
+  <div class="head rv"><div class="eyebrow" style="--ec:#0E7490">Metodologia operativa</div><h2 class="wide">Il metodo "Zero-Risk Commissioning"</h2><p class="sub">Capovolgiamo il modello tradizionale: la logica di processo e gli imprevisti si collaudano al 100% in-house tramite simulazione preventiva, prima del montaggio meccanico.</p></div>
+  <div class="vs"><div class="col old rv"><h3>Processo tradizionale</h3><div class="step"><i>1</i><div><b>Sviluppo in ufficio</b><span>Codice scritto senza validazione preventiva del comportamento reale della macchina.</span></div></div><div class="step"><i>2</i><div><b>Trasferta in cantiere</b><span>Prima verifica reale della logica direttamente sulla macchina fisica.</span></div></div><div class="step"><i>3</i><div><b>Debug on-site sotto pressione</b><span>Errori e imprevisti gestiti in tempo reale, con rischio di fermi e danni meccanici.</span></div></div><div class="step"><i>4</i><div><b>Commissioning prolungato</b><span>Tempi lunghi e imprevedibili, costi di trasferta elevati.</span></div></div></div><div class="col new rv" style="--i:1"><h3>Zero-Risk Commissioning</h3><div class="step"><i>1</i><div><b>Audit & Architettura</b><span>Analisi delle specifiche, definizione degli standard e requisiti di sicurezza.</span></div></div><div class="step"><i>2</i><div><b>Sviluppo modulare</b><span>Scrittura del codice con tracciamento Git e architettura basata su librerie riutilizzabili.</span></div></div><div class="step"><i>3</i><div><b>Simulazione 100% in-house</b><span>Collaudo virtuale di tutta la logica e gestione anomalie su modelli di test, prima della spedizione.</span></div></div><div class="step"><i>4</i><div><b>Commissioning rapido</b><span><em>-70% tempi on-site.</em> In cantiere si verificano solo gli I/O.</span></div></div></div></div>
+  <div class="benefits"><div class="rv" style="--i:0"><h4>Vantaggi operativi misurabili</h4><ul><li><b>Riduzione trasferte:</b> taglio drastico dei costi e dei tempi di permanenza sul campo.</li><li><b>Integrità meccanica:</b> azzeramento del rischio di collisioni dovute a bug del software.</li></ul></div><div class="rv" style="--i:1"><h4>Tracciabilità & manutenibilità</h4><ul><li><b>Versionamento Git:</b> ogni modifica è tracciata, revocabile e documentata.</li><li><b>Codice pulito:</b> interfacce chiare per facilitare la ricerca guasti ai manutentori.</li></ul></div></div>
+</div></section>
+
+<section id="progetti" data-acc="#1D4ED8" data-theme="light"><div class="wrap">
+  <div class="head rv"><div class="eyebrow" style="--ec:#1D4ED8">Track record progetti</div><h2 class="wide">Esperienza sul campo, progetto per progetto</h2><p class="sub">Know-how nei settori dell'automazione industriale, converting, pietra naturale, intralogistica e Siemens Special Projects.</p></div>
+  <div class="tools"><input id="q" class="search" type="search" placeholder="Cerca progetto, dettagli o paese..." aria-label="Cerca progetto, dettagli o paese..."><button class="f on" data-c="all">Tutti</button><button class="f" data-c="conv">Converting</button><button class="f" data-c="stone">Pietra naturale</button><button class="f" data-c="elec">Progettazione elettrica</button><button class="f" data-c="intra">Intralogistica</button><button class="f" data-c="siemens">Siemens Special Projects</button></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <button class="btn d more" id="more"></button>
+</div></section>
+
+<section id="contatti" data-acc="#00D2FF" data-theme="dark"><div class="wrap">
+  <div class="eyebrow">Contatti</div><h2 class="rv">Pronto a trasformare la tua ingegneria software?</h2><p class="sub rv">Elimina i blocchi di cantiere, standardizza il codice del tuo ufficio tecnico e adegua i tuoi impianti alle direttive europee sulla cybersecurity.</p>
+  <a class="btn p rv" href="mailto:info@open-byte.it?subject=Richiesta audit gratuito">Richiedi un audit gratuito →</a><br>
+  <a class="mail rv" href="mailto:info@open-byte.it">info@open-byte.it</a>
+  <div class="info"><div class="rv" style="--i:0"><h4>Web & Media</h4><p>www.open-byte.it<br>LinkedIn: Open Byte Engineering</p></div><div class="rv" style="--i:1"><h4>Contatti diretti</h4><p>info@open-byte.it</p></div><div class="rv" style="--i:2"><h4>Specializzazione</h4><p>Ecosistema Siemens<br>Percorso Siemens Certified Programmer</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© Open Byte Engineering — All Rights Reserved</span><a href="#privacy" data-open="privacy">Privacy Policy</a></div></footer>
+
+<dialog class="modal" id="privacy" aria-labelledby="privT">
+  <div class="modal-h"><div><h2 id="privT">Privacy Policy</h2><p>Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR).</p></div><button class="modal-x" data-close aria-label="Chiudi">×</button></div>
+  <div class="modal-b"><p class="upd">Ultimo aggiornamento: 18/12/2026</p>
+<h3>1. Titolare del trattamento</h3>
+<p>Il Titolare del trattamento è <strong>Giovan Battista Surdi</strong>, indirizzo email info@open-byte.it, di seguito "Titolare" o "Open Byte Engineering".</p>
+<h3>2. Natura del sito e dati trattati</h3>
+<p>Questo sito web è un sito statico di presentazione aziendale. Non sono presenti moduli di contatto, aree riservate, account utente, sistemi di newsletter, cookie, strumenti di analisi statistica o di profilazione, né script di terze parti che raccolgono dati personali.</p>
+<p>Il Titolare non raccoglie né tratta attivamente dati personali degli utenti tramite il presente sito.</p>
+<h3>3. Garanzie Contrattuali, Conformità GDPR e Perimetro Certificato</h3>
+<p>Open Byte Engineering non utilizza mai account AI gratuiti o ad uso consumer. Tutti gli strumenti cloud impiegati sono contrattualizzati a livello aziendale/commerciale (Anthropic Claude Team / Commercial Terms), perimetro espressamente coperto dai seguenti accordi e certificazioni internazionali del sub-fornitore:</p>
+<ul>
+<li><strong>Contratto Commerciale e DPA (Art. 28 GDPR):</strong> il trattamento avviene sotto Commercial Terms (divieto contrattuale di utilizzo dei dati per addestramento) e Data Processing Addendum sottoscritto da Open Byte Engineering.</li>
+<li><strong>Certificazioni dell'infrastruttura utilizzata:</strong> il perimetro dei servizi commerciali utilizzati da Open Byte Engineering è sottoposto ad audit periodici indipendenti e certificato secondo gli standard internazionali:
+<ul>
+<li>Certificato ISO/IEC 27001:2022 – Sicurezza delle Informazioni</li>
+<li>Certificato ISO/IEC 42001:2023 – Governance Sistemi AI</li>
+<li>Report Pubblico SOC 3 / Audit SOC 2 Type II</li>
+<li>Verifica pubblica: <a href="https://trust.anthropic.com/resources" target="_blank" rel="noopener">Anthropic Trust Center</a></li>
+</ul></li>
+</ul>
+<p>Su richiesta del Committente o in sede di audit, Open Byte Engineering rende disponibile evidenza documentale delle procedure di anonimizzazione preventiva applicate e della configurazione aziendale degli ambienti utilizzati.</p>
+<h3>4. Dati trattati dal fornitore di hosting</h3>
+<p>Per il solo fatto di funzionare, come qualsiasi sito web, questo sito genera nei log del server di hosting alcuni dati tecnici (es. indirizzo IP, tipo di browser, data e ora della richiesta), raccolti automaticamente dal fornitore del servizio di hosting GitHub, Inc. per finalità di sicurezza e corretto funzionamento tecnico dell'infrastruttura. Tali dati non sono trattati né consultati attivamente dal Titolare per finalità di profilazione o marketing.</p>
+<h3>5. Cookie</h3>
+<p>Questo sito non utilizza cookie di alcun tipo (né tecnici, né analitici, né di profilazione) e non installa alcuna tecnologia di tracciamento sul dispositivo dell'utente.</p>
+<h3>6. Contatti diretti (email)</h3>
+<p>Il sito non contiene moduli e non raccoglie né trasmette alcun dato: i pulsanti e i link di contatto presenti nella pagina si limitano a chiedere al sistema operativo dell'utente di aprire il proprio programma di posta elettronica, con il destinatario (info@open-byte.it) e, in alcuni casi, l'oggetto già impostati. Il messaggio è scritto e inviato dall'utente tramite il proprio programma o provider di posta, al di fuori del sito.</p>
+<p>Qualora l'utente decida di inviare il messaggio, i dati personali che sceglie di comunicare (es. nome, indirizzo email, contenuto del messaggio) sono trattati dal Titolare esclusivamente per rispondere alla richiesta, sulla base dell'esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6.1.b GDPR) o del legittimo interesse a evadere la richiesta stessa, e sono conservati per il tempo strettamente necessario a gestire la comunicazione.</p>
+<h3>7. Diritti dell'interessato</h3>
+<p>Poiché il sito, come indicato al punto 2, non raccoglie dati personali dai semplici visitatori, i diritti seguenti trovano applicazione concreta solo nei confronti di chi ha scelto di contattare volontariamente il Titolare (punto 6). Chi lo ha fatto ha diritto di richiedere in qualsiasi momento:</p>
+<ul>
+<li><strong>Accesso</strong> ai dati personali forniti tramite il contatto (art. 15 GDPR).</li>
+<li><strong>Rettifica</strong> di dati inesatti o incompleti (art. 16 GDPR).</li>
+<li><strong>Cancellazione</strong> dei dati, nei casi previsti dalla legge (art. 17 GDPR).</li>
+<li><strong>Limitazione</strong> del trattamento (art. 18 GDPR).</li>
+<li><strong>Opposizione</strong> al trattamento (art. 21 GDPR).</li>
+<li><strong>Reclamo</strong> all'Autorità Garante per la protezione dei dati personali (www.garanteprivacy.it), qualora ritenga che il trattamento violi il GDPR.</li>
+</ul>
+<p>Le richieste possono essere inviate a: <a href="mailto:info@open-byte.it">info@open-byte.it</a></p>
+<h3>8. Modifiche alla presente informativa</h3>
+<p>Il Titolare si riserva il diritto di modificare o aggiornare la presente informativa in qualsiasi momento, in particolare qualora vengano introdotte nuove funzionalità sul sito (es. modulo di contatto, cookie, strumenti di analisi). Si invita l'utente a consultare periodicamente questa pagina.</p>
+</div>
+</dialog>
+
+<script>window.L={"challenge": "Sfida", "solution": "Soluzione", "details": "Dettagli", "country": "Paese di destinazione", "none": "Nessun progetto trovato per questa ricerca.", "all": "Mostra tutti i progetti", "less": "Mostra meno", "cats": {"conv": "Converting", "stone": "Pietra naturale", "elec": "Progettazione elettrica", "intra": "Intralogistica", "siemens": "Siemens Special Projects"}};</script>
+<script src="projects.it.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
