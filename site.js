@@ -21,15 +21,17 @@
   var secs = $$('main > section[id]');
   function onScroll() { hdr.classList.toggle('solid', scrollY > 30); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var cur = null;
+  function paint() {
+    var s = cur; if (!s) return;
+    var dark = s.dataset.theme === 'dark' || document.documentElement.dataset.bg !== 'chiaro';
+    document.documentElement.style.setProperty('--acc', s.dataset.acc || '#00D2FF');
+    hdr.classList.toggle('dark', dark);
+    dots.classList.toggle('dark', dark); dots.classList.toggle('light', !dark);
+    $$('#menu a, #dots a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + s.id); });
+  }
   var spy = new IntersectionObserver(function (en) {
-    en.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var s = e.target, dark = s.dataset.theme === 'dark';
-      document.documentElement.style.setProperty('--acc', s.dataset.acc || '#00D2FF');
-      hdr.classList.toggle('dark', dark);
-      dots.classList.toggle('dark', dark); dots.classList.toggle('light', !dark);
-      $$('#menu a, #dots a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + s.id); });
-    });
+    en.forEach(function (e) { if (e.isIntersecting) { cur = e.target; paint(); } });
   }, { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(function (s) { spy.observe(s); });
 
@@ -56,21 +58,18 @@
     })(t0);
   }
 
-  /* ---- Hero: rete di particelle (nodi di campo collegati) ---- */
-  var cv = $('#net');
-  if (cv && !reduced) {
-    var ctx = cv.getContext('2d'), W, H, P = [], mx = -999, my = -999, run = true;
-    var N = innerWidth < 700 ? 40 : 90;
+  /* ---- Rete di particelle (nodi di campo collegati): usata nell'hero e come sfondo "Rete" ---- */
+  function Net(cv, pointerEl, count) {
+    var ctx = cv.getContext('2d'), W = 0, H = 0, P = [], mx = -999, my = -999, on = false;
     function size() {
-      var r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight;
+      var r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; if (!W) return;
       cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      if (!P.length) for (var i = 0; i < count; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
     }
-    size(); addEventListener('resize', size);
-    for (var i = 0; i < N; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
-    cv.parentNode.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
-    new IntersectionObserver(function (e) { run = e[0].isIntersecting; if (run) draw(); }).observe(cv);
+    addEventListener('resize', size);
+    pointerEl.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
     function draw() {
-      if (!run) return;
+      if (!on) return;
       ctx.clearRect(0, 0, W, H);
       P.forEach(function (p, i) {
         p.x += p.vx; p.y += p.vy;
@@ -85,8 +84,34 @@
       });
       requestAnimationFrame(draw);
     }
-    draw();
+    return {
+      start: function () { if (on) return; on = true; size(); draw(); },
+      stop: function () { on = false; }
+    };
   }
+  var N = innerWidth < 700 ? 40 : 90, heroNet = null, bgNet = null;
+  if (!reduced) {
+    var cv = $('#net');
+    heroNet = Net(cv, cv.parentNode, N);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting && document.documentElement.dataset.bg !== 'rete') heroNet.start(); else heroNet.stop(); }).observe(cv);
+    bgNet = Net($('#netBg'), document, innerWidth < 700 ? 45 : 110);
+  }
+
+  /* ---- Selettore sfondo: Chiaro / Notte / Rete (scelta ricordata) ---- */
+  var bgsel = $('#bgsel'), bgbtn = $('#bgbtn'), root = document.documentElement;
+  function setBg(name, save) {
+    root.dataset.bg = name;
+    if (save) { try { localStorage.setItem('ob-bg', name); } catch (e) {} }
+    $$('#bgpop button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.bg === name); });
+    $('#bgsw').className = 'sw ' + name;
+    if (bgNet) { if (name === 'rete') { bgNet.start(); if (heroNet) heroNet.stop(); } else { bgNet.stop(); if (heroNet) heroNet.start(); } }
+    paint();
+  }
+  bgbtn.addEventListener('click', function (e) { e.stopPropagation(); var o = !bgsel.classList.contains('open'); bgsel.classList.toggle('open', o); bgbtn.setAttribute('aria-expanded', o); });
+  $$('#bgpop button').forEach(function (b) { b.addEventListener('click', function () { setBg(b.dataset.bg, true); bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); }); });
+  document.addEventListener('click', function (e) { if (!bgsel.contains(e.target)) { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
+  setBg(root.dataset.bg || 'chiaro', false);
 
   /* ---- Metodologia: i passi Zero-Risk si accendono in sequenza ---- */
   var steps = $$('.col.new .step');

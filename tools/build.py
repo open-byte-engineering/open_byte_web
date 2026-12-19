@@ -19,7 +19,7 @@ T['it'] = dict(
     h1='Ingegneria del <em>Software Industriale</em>',
     lead='Partner strategico per costruttori di macchine (OEM) e system integrator: sviluppo PLC/Motion Control, convergenza IT/OT e cybersecurity industriale, dal codice di macchina al cloud.',
     pipe_label='Dal campo al cloud', pipe=[('campo', 'Automazione', 'PLC · Motion · Profinet · TIA Portal · CODESYS'), ('edge', 'Edge', 'Docker · Edge AI · OPC-UA · Web HMI'), ('cloud', 'Cloud', 'IIoT · CRA · IEC 62443')],
-    scroll='Scorri',
+    scroll='Scorri', bg_label='Sfondo', bgs=[('chiaro', 'Chiaro'), ('notte', 'Notte'), ('rete', 'Rete')],
     nums=[('15', '+', 'anni di esperienza sul campo'), ('70', '%', 'riduzione dei tempi on-site'), ('projects', '', 'progetti realizzati'), ('countries', '', 'paesi di destinazione')],
     about_e='Chi siamo & Vision', about_h='Efficienza, flessibilità, controllo: il software industriale pronto a evolvere.',
     about_s='Oltre 15 anni di esperienza vissuti sul campo al servizio dei costruttori di macchine e integratori di sistemi, per trasformare il codice di macchina da costo/rischio a risorsa strategica.',
@@ -86,7 +86,7 @@ T['en'] = dict(
     h1='<em>Industrial Software</em> Engineering',
     lead='Strategic partner for machine builders (OEMs) and system integrators: PLC/Motion Control development, IT/OT convergence and industrial cybersecurity, from machine code to the cloud.',
     pipe_label='From field to cloud', pipe=[('campo', 'Automation', 'PLC · Motion · Profinet · TIA Portal · CODESYS'), ('edge', 'Edge', 'Docker · Edge AI · OPC-UA · Web HMI'), ('cloud', 'Cloud', 'IIoT · CRA · IEC 62443')],
-    scroll='Scroll',
+    scroll='Scroll', bg_label='Background', bgs=[('chiaro', 'Light'), ('notte', 'Night'), ('rete', 'Network')],
     nums=[('15', '+', 'years of field experience'), ('70', '%', 'reduction in on-site time'), ('projects', '', 'projects delivered'), ('countries', '', 'destination countries')],
     about_e='About us & Vision', about_h='Efficiency, flexibility, control: industrial software ready to evolve.',
     about_s='Over 15 years of hands-on experience serving machine builders and system integrators, turning machine code from a cost/risk into a strategic asset.',
@@ -253,6 +253,7 @@ def page(t):
     filt = f'<button class="f on" data-c="all">{t["all_label"]}</button>' + ''.join(f'<button class="f" data-c="{k}">{v}</button>' for k, v in t['cats'].items())
     info = ''.join(f'<div class="rv" style="--i:{i}"><h4>{h}</h4><p>{p}</p></div>' for i, (h, p) in enumerate(t['info']))
     import json
+    bgopts = ''.join(f'<button data-bg="{k}" aria-pressed="false"><i class="sw {k}"></i>{v}</button>' for k, v in t['bgs'])
     pipe = ''.join(f'<div class="pn {k}"><i></i><b>{h}</b><span>{d}</span></div>' for k, h, d in t['pipe'])
     pv = PRIV[t['lang']]
     Ljs = json.dumps(dict(t['L'], cats=t['cats']), ensure_ascii=False)
@@ -271,7 +272,7 @@ def page(t):
 <link rel="icon" href="{b}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{b}favicon-32.png">
 <link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{{document.documentElement.dataset.bg=localStorage.getItem('ob-bg')||'chiaro'}}catch(e){{document.documentElement.dataset.bg='chiaro'}}</script>
 </head>
 <body>
 <a href="#main" class="skip">{t['skip']}</a>
@@ -286,6 +287,7 @@ def page(t):
 <nav class="menu" id="menu" aria-label="{t['menu']}">{nav}</nav>
 <nav class="dots dark" id="dots" aria-hidden="true">{dots}</nav>
 
+<canvas id="netBg" aria-hidden="true"></canvas>
 <main id="main">
 <section id="top" class="hero" data-acc="#00D2FF" data-theme="dark">
   <canvas id="net" aria-hidden="true"></canvas>
@@ -305,7 +307,7 @@ def page(t):
   <div class="two"><div><p class="rv">{t['about_p']}</p><ul class="problems">{prob}</ul><p class="note rv">{t['siemens']}</p></div><div class="values">{vals}</div></div>
 </div></section>
 
-{s('servizi')} style="background:#fff"><div class="wrap">
+{s('servizi')} data-alt><div class="wrap">
   <div class="head rv"><div class="eyebrow" style="--ec:#047857">{t['svc_e']}</div><h2>{t['svc_h']}</h2><p class="sub">{t['svc_s']}</p></div>
   <div class="cards3">{svc}</div>
 </div></section>
@@ -315,7 +317,7 @@ def page(t):
   <div class="flow rv"></div><div class="stack">{lay}</div>
 </div></section>
 
-{s('metodologia')} style="background:#fff"><div class="wrap">
+{s('metodologia')} data-alt><div class="wrap">
   <div class="head rv"><div class="eyebrow" style="--ec:#0E7490">{t['met_e']}</div><h2 class="wide">{t['met_h']}</h2><p class="sub">{t['met_s']}</p></div>
   <div class="vs"><div class="col old rv"><h3>{t['old_h']}</h3>{steps(t['old'])}</div><div class="col new rv" style="--i:1"><h3>{t['new_h']}</h3>{steps(t['new'])}</div></div>
   <div class="benefits">{ben}</div>
@@ -341,6 +343,11 @@ def page(t):
   <div class="modal-h"><div><h2 id="privT">{pv['title']}</h2><p>{pv['sub']}</p></div><button class="modal-x" data-close aria-label="{pv['close']}">×</button></div>
   <div class="modal-b"><p class="upd">{pv['upd']}</p>{pv['body']}</div>
 </dialog>
+
+<div class="bgsel" id="bgsel">
+  <div class="bgpop" id="bgpop" role="group" aria-label="{t['bg_label']}">{bgopts}</div>
+  <button class="bgbtn" id="bgbtn" aria-expanded="false" aria-controls="bgpop"><i class="sw chiaro" id="bgsw"></i><span class="lbl">{t['bg_label']}</span></button>
+</div>
 
 <script>window.L={Ljs};</script>
 <script src="{b}projects.{t['lang']}.js"></script>
