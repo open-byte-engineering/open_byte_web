@@ -272,7 +272,7 @@ def page(t):
 <link rel="icon" href="{b}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{b}favicon-32.png">
 <link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');try{{document.documentElement.dataset.bg=localStorage.getItem('ob-bg')||'chiaro'}}catch(e){{document.documentElement.dataset.bg='chiaro'}}</script>
+<script>document.documentElement.classList.add('js');try{{document.documentElement.dataset.bg=localStorage.getItem('ob-bg')||'rete'}}catch(e){{document.documentElement.dataset.bg='rete'}}</script>
 </head>
 <body>
 <a href="#main" class="skip">{t['skip']}</a>
@@ -346,7 +346,7 @@ def page(t):
 
 <div class="bgsel" id="bgsel">
   <div class="bgpop" id="bgpop" role="group" aria-label="{t['bg_label']}">{bgopts}</div>
-  <button class="bgbtn" id="bgbtn" aria-expanded="false" aria-controls="bgpop"><i class="sw chiaro" id="bgsw"></i><span class="lbl">{t['bg_label']}</span></button>
+  <button class="bgbtn" id="bgbtn" aria-expanded="false" aria-controls="bgpop"><i class="sw rete" id="bgsw"></i><span class="lbl">{t['bg_label']}</span></button>
 </div>
 
 <script>window.L={Ljs};</script>

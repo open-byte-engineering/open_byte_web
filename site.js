@@ -111,7 +111,7 @@
   $$('#bgpop button').forEach(function (b) { b.addEventListener('click', function () { setBg(b.dataset.bg, true); bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); }); });
   document.addEventListener('click', function (e) { if (!bgsel.contains(e.target)) { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
-  setBg(root.dataset.bg || 'chiaro', false);
+  setBg(root.dataset.bg || 'rete', false);
 
   /* ---- Metodologia: i passi Zero-Risk si accendono in sequenza ---- */
   var steps = $$('.col.new .step');

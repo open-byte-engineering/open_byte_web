@@ -60,8 +60,8 @@ a{color:inherit}
 
 /* ---------- Sezioni ---------- */
 section{position:relative;padding:112px 0}
-.eyebrow{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ec,var(--blue));display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.eyebrow{font:700 clamp(14px,1.3vw,17px) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ec,var(--blue));display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:36px;height:2px;background:currentColor}
 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--h);max-width:18ch}
 h2.wide{max-width:26ch}
 .sub{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:62ch;margin-top:18px}
