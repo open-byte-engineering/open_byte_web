@@ -97,21 +97,9 @@
     bgNet = Net($('#netBg'), document, innerWidth < 700 ? 45 : 110);
   }
 
-  /* ---- Selettore sfondo: Chiaro / Notte / Rete (scelta ricordata) ---- */
-  var bgsel = $('#bgsel'), bgbtn = $('#bgbtn'), root = document.documentElement;
-  function setBg(name, save) {
-    root.dataset.bg = name;
-    if (save) { try { localStorage.setItem('ob-bg', name); } catch (e) {} }
-    $$('#bgpop button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.bg === name); });
-    $('#bgsw').className = 'sw ' + name;
-    if (bgNet) { if (name === 'rete') { bgNet.start(); if (heroNet) heroNet.stop(); } else { bgNet.stop(); if (heroNet) heroNet.start(); } }
-    paint();
-  }
-  bgbtn.addEventListener('click', function (e) { e.stopPropagation(); var o = !bgsel.classList.contains('open'); bgsel.classList.toggle('open', o); bgbtn.setAttribute('aria-expanded', o); });
-  $$('#bgpop button').forEach(function (b) { b.addEventListener('click', function () { setBg(b.dataset.bg, true); bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); }); });
-  document.addEventListener('click', function (e) { if (!bgsel.contains(e.target)) { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { bgsel.classList.remove('open'); bgbtn.setAttribute('aria-expanded', false); } });
-  setBg(root.dataset.bg || 'rete', false);
+  /* ---- Sfondo: rete di particelle fissa ---- */
+  if (bgNet) bgNet.start();
+  paint();
 
   /* ---- Metodologia: i passi Zero-Risk si accendono in sequenza ---- */
   var steps = $$('.col.new .step');

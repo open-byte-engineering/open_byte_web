@@ -253,7 +253,6 @@ def page(t):
     filt = f'<button class="f on" data-c="all">{t["all_label"]}</button>' + ''.join(f'<button class="f" data-c="{k}">{v}</button>' for k, v in t['cats'].items())
     info = ''.join(f'<div class="rv" style="--i:{i}"><h4>{h}</h4><p>{p}</p></div>' for i, (h, p) in enumerate(t['info']))
     import json
-    bgopts = ''.join(f'<button data-bg="{k}" aria-pressed="false"><i class="sw {k}"></i>{v}</button>' for k, v in t['bgs'])
     pipe = ''.join(f'<div class="pn {k}"><i></i><b>{h}</b><span>{d}</span></div>' for k, h, d in t['pipe'])
     pv = PRIV[t['lang']]
     Ljs = json.dumps(dict(t['L'], cats=t['cats']), ensure_ascii=False)
@@ -272,7 +271,7 @@ def page(t):
 <link rel="icon" href="{b}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{b}favicon-32.png">
 <link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');try{{document.documentElement.dataset.bg=localStorage.getItem('ob-bg')||'rete'}}catch(e){{document.documentElement.dataset.bg='rete'}}</script>
+<script>document.documentElement.classList.add('js');document.documentElement.dataset.bg='rete'</script>
 </head>
 <body>
 <a href="#main" class="skip">{t['skip']}</a>
@@ -344,10 +343,6 @@ def page(t):
   <div class="modal-b"><p class="upd">{pv['upd']}</p>{pv['body']}</div>
 </dialog>
 
-<div class="bgsel" id="bgsel">
-  <div class="bgpop" id="bgpop" role="group" aria-label="{t['bg_label']}">{bgopts}</div>
-  <button class="bgbtn" id="bgbtn" aria-expanded="false" aria-controls="bgpop"><i class="sw rete" id="bgsw"></i><span class="lbl">{t['bg_label']}</span></button>
-</div>
 
 <script>window.L={Ljs};</script>
 <script src="{b}projects.{t['lang']}.js"></script>
